@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Of All Nations 2026 — Tambola Draw</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <canvas id="fx" width="1920" height="1080"></canvas>
+
+  <header id="top">
+    <div class="bunting"></div>
+    <div class="plaque"><img src="img/logo-oan.png" alt="Of All Nations"></div>
+    <div class="title">
+      <div class="kicker">Of All Nations · 2026</div>
+      <h1>TAMBOLA</h1>
+      <div class="sub"><span>Grand Draw</span></div>
+    </div>
+    <div class="service"><img src="img/logo-stpaul.svg" alt="St. Paul"></div>
+  </header>
+
+  <section id="podium"></section>
+
+  <div id="intro" class="overlay">
+    <div class="rays"></div>
+    <div class="intro-rank"></div>
+    <div class="intro-frame"></div>
+    <div class="intro-name"></div>
+  </div>
+
+  <div id="reveal" class="overlay">
+    <div class="rays"></div>
+    <div class="reveal-label">Ticket Number</div>
+    <div class="digits"></div>
+    <div class="reveal-status"></div>
+    <div class="countdown">
+      <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="bar" cx="60" cy="60" r="52"/></svg>
+      <span class="secs"></span>
+    </div>
+    <div class="stamp">NO SHOW</div>
+    <div class="await-actions">
+      <button type="button" data-act="win">✓ Winner here <kbd>Enter</kbd></button>
+      <button type="button" data-act="noshow">✗ Not here, redraw <kbd>R</kbd></button>
+    </div>
+  </div>
+
+  <div id="winner" class="overlay">
+    <div class="w-title"></div>
+    <div class="w-prize"></div>
+    <div class="w-number"></div>
+    <div class="w-name-wrap">
+      <input id="nameInput" type="text" dir="auto" autocomplete="off" spellcheck="false" placeholder="Type the winner's name…">
+      <div class="w-name-hint">ENTER to confirm · ESC to go back</div>
+    </div>
+    <div id="prizeReveal">
+      <div class="pr-who" dir="auto"></div>
+      <div class="pr-stage">
+        <div class="pr-box"></div>
+        <img class="pr-img" alt="">
+      </div>
+      <div class="pr-name"></div>
+    </div>
+  </div>
+
+  <div id="finale" class="overlay">
+    <div class="rays"></div>
+    <div class="f-title">Congratulations to our Winners!</div>
+    <div class="f-list"></div>
+    <div class="f-foot"><img src="img/logo-oan.png" alt=""></div>
+  </div>
+
+  <div id="start" class="overlay show">
+    <div class="plaque big"><img src="img/logo-oan.png" alt="Of All Nations"></div>
+    <h2>Tambola Grand Draw</h2>
+    <button id="startBtn">▶ Start full screen</button>
+    <p class="keys">SPACE next / draw · ENTER winner · R no-show, draw again · S settings · H help · M mute · F full screen</p>
+  </div>
+
+  <div id="help" class="panel">
+    <h3>Keyboard</h3>
+    <ul>
+      <li><b>SPACE</b> Show the next prize / start the draw / continue</li>
+      <li><b>ENTER</b> The ticket holder is here: we have a winner</li>
+      <li><b>R</b> Not in the room: cross it out and draw again</li>
+      <li><b>S</b> Settings (range, excluded numbers, prizes, reset)</li>
+      <li><b>M</b> Mute / unmute · <b>F</b> Full screen · <b>H</b> This help</li>
+    </ul>
+    <p class="credits">Music: “Inspired” and “Heroic Age” by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0.</p>
+  </div>
+
+  <div id="settings" class="panel">
+    <div class="set-body">
+    <h3>Draw settings</h3>
+    <div class="grid">
+      <label>From number<input id="setMin" type="number" min="1"></label>
+      <label>To number<input id="setMax" type="number" min="1"></label>
+      <label class="wide">Excluded numbers (unsold tickets) — e.g. <code>15, 300-350, 1999</code><textarea id="setExcluded" rows="2"></textarea></label>
+      <label>Countdown seconds (0 = off)<input id="setCountdown" type="number" min="0" max="600"></label>
+      <label class="check"><input id="setMusic" type="checkbox"> Background music</label>
+      <label class="check"><input id="setHidePrizes" type="checkbox"> Keep prizes a mystery until they are won</label>
+    </div>
+    <h4>Prizes</h4>
+    <div id="setPrizes" class="prizes"></div>
+    <h4>Winners & drawn numbers</h4>
+    <div id="setHistory" class="history"></div>
+    </div>
+    <div class="actions">
+      <button id="setReset" class="danger">Reset the whole draw…</button>
+      <span class="grow">ENTER = Save · ESC = Close</span>
+      <button id="setCancel">Close</button>
+      <button id="setSave" class="primary">Save</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+<button id="fsBtn" title="Full screen (F)">⛶ Full screen</button>
+<script src="app.js"></script>
+</body>
+</html>
