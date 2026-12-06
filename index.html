@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="at-start">
 <div id="stage">
   <canvas id="gl"></canvas>
   <canvas id="fx" width="1920" height="1080"></canvas>
@@ -70,10 +70,53 @@
   </div>
 
   <div id="start" class="overlay show">
-    <div class="plaque big"><img src="img/logo-oan.png" alt="Of All Nations"></div>
-    <h2>Tambola Grand Draw</h2>
-    <button id="startBtn">▶ Start full screen</button>
-    <p class="keys">SPACE next / draw · ENTER winner · R no-show, draw again · S settings · H help · M mute · F full screen</p>
+    <div class="st-head">
+      <div class="st-logo"><img src="img/logo-oan.png" alt="Of All Nations"></div>
+      <div>
+        <h2>Tambola Grand Draw</h2>
+        <div class="st-sub">How to run the draw</div>
+      </div>
+    </div>
+    <div class="st-cols">
+      <div class="st-card">
+        <h3>Step by step</h3>
+        <ol>
+          <li><b>Set up first:</b> press <i>Settings</i> below. Enter the ticket range, the unsold numbers to skip, the countdown and the prize names.</li>
+          <li><b>Start:</b> press <i>Start full screen</i>. The draw runs from the 5th prize up to the 1st.</li>
+          <li><b>SPACE</b> shows the next prize. <b>SPACE</b> again starts the draw: the glove mixes the bowl and pulls out a capsule.</li>
+          <li>The capsule opens and the <b>ticket number</b> appears, with a countdown for the holder to come up.</li>
+          <li><b>Holder is here:</b> press <b>ENTER</b>, type the winner's name, then <b>ENTER</b>. The prize is revealed and the name stays on the podium.</li>
+          <li><b>Not here or unsold:</b> press <b>R</b>. The number is crossed out and a new one is drawn for the same prize.</li>
+          <li>After the 1st prize, <b>SPACE</b> shows the finale with all five winners.</li>
+        </ol>
+      </div>
+      <div class="st-card">
+        <h3>Keyboard</h3>
+        <table class="st-keys">
+          <tr><td><kbd>SPACE</kbd></td><td>Next prize / start the draw / continue</td></tr>
+          <tr><td><kbd>ENTER</kbd></td><td>We have a winner (then type the name)</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Not in the room: draw again</td></tr>
+          <tr><td><kbd>ESC</kbd></td><td>While typing the name: go back</td></tr>
+          <tr><td><kbd>S</kbd></td><td>Settings, at any time</td></tr>
+          <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Volume up / down</td></tr>
+          <tr><td><kbd>M</kbd></td><td>Sound off / on</td></tr>
+          <tr><td><kbd>F</kbd></td><td>Full screen (or double-click)</td></tr>
+          <tr><td><kbd>H</kbd></td><td>Show this list during the show</td></tr>
+        </table>
+        <h4>Good to know</h4>
+        <ul>
+          <li>Progress saves automatically in this browser. If the page closes, open it again and the winners are still there.</li>
+          <li>A number is never drawn twice.</li>
+          <li>After a rehearsal, open Settings and press <i>Reset</i> before the real draw.</li>
+          <li>Move the mouse to show the volume control (bottom left).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="st-setup" id="startSummary"></div>
+    <div class="st-actions">
+      <button id="startSettings" type="button">⚙ Settings</button>
+      <button id="startBtn" type="button">▶ Start full screen</button>
+    </div>
   </div>
 
   <div id="help" class="panel">
@@ -83,7 +126,8 @@
       <li><b>ENTER</b> The ticket holder is here: we have a winner</li>
       <li><b>R</b> Not in the room: cross it out and draw again</li>
       <li><b>S</b> Settings (range, excluded numbers, prizes, reset)</li>
-      <li><b>M</b> Mute / unmute · <b>F</b> Full screen · <b>H</b> This help</li>
+      <li><b>↑ / ↓</b> Volume up / down · <b>M</b> Sound off / on</li>
+      <li><b>F</b> Full screen · <b>H</b> This help</li>
     </ul>
     <p class="credits">Music: “Inspired” and “Heroic Age” by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0.</p>
   </div>
@@ -113,6 +157,13 @@
   </div>
 
   <div id="toast"></div>
+</div>
+<div id="vol" title="Volume: ↑ / ↓ keys, M to mute">
+  <button type="button" data-v="mute">🔊</button>
+  <button type="button" data-v="down">−</button>
+  <div class="vol-bar"><div class="vol-fill"></div></div>
+  <button type="button" data-v="up">+</button>
+  <span class="vol-num"></span>
 </div>
 <button id="fsBtn" title="Full screen (F)">⛶ Full screen</button>
 <script src="app.js"></script>
