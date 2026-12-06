@@ -287,13 +287,6 @@ body.hide-cursor, body.hide-cursor * { cursor: none !important; }
   45% { transform: rotate(-6deg); } 55% { transform: rotate(6deg); } 65% { transform: rotate(-9deg) scale(1.05); } 75% { transform: rotate(9deg) scale(1.08); } 85% { transform: rotate(-12deg) scale(1.12); } 95% { transform: rotate(12deg) scale(1.16); } }
 @keyframes giftPop { to { transform: scale(2.2); opacity: 0; filter: brightness(3); } }
 
-/* Mouse fallback for the two decisions, shown only while waiting for the ticket holder. */
-.await-actions { position: relative; z-index: 5; display: flex; gap: 24px; margin-top: 14px; opacity: 0; pointer-events: none; transition: opacity .4s; }
-#stage[data-phase="await"] .await-actions { opacity: 1; pointer-events: auto; }
-.await-actions button { font: 700 24px Montserrat, sans-serif; color: #fff; padding: 12px 26px; border-radius: 40px; border: 2px solid rgba(255,215,122,.7); background: rgba(10,20,60,.75); cursor: pointer; }
-.await-actions button[data-act="win"] { background: linear-gradient(#e9c46a, #b8892f); color: #1a1030; border-color: #ffe7a8; }
-.await-actions button:hover { filter: brightness(1.15); }
-.await-actions kbd { font: inherit; font-size: 16px; opacity: .75; margin-left: 8px; padding: 2px 8px; border: 1px solid currentColor; border-radius: 6px; }
 .reveal-status .gold-text { background: none; color: #ffd77a; -webkit-text-fill-color: #ffd77a; }
 #winner { transition: opacity .45s, background .5s; }
 #winner.prize-out { background: radial-gradient(circle at 50% 50%, rgba(40,30,5,.85), rgba(2,6,18,.97) 70%); }
