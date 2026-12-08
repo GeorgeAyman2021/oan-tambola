@@ -6,7 +6,9 @@
 <title>Of All Nations 2026 — Tambola Draw</title>
 <link rel="icon" href="img/logo-stpaul.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=mxc70oxh">
+<link rel="stylesheet" href="style.css?v=miw7xmas">
+<script src="themes.js?v=miw7xmas"></script>
+<script src="speed.js?v=miw7xmas"></script>
 </head>
 <body class="at-start">
 <div id="stage">
@@ -86,7 +88,7 @@
         <ol>
           <li><b>Set up first:</b> press <i>Settings</i> below. Enter the ticket range, the unsold numbers to skip, the countdown and the prize names.</li>
           <li><b>Start:</b> press <i>Start full screen</i>. The draw runs from the 5th prize up to the 1st.</li>
-          <li><b>SPACE</b> shows the next prize. <b>SPACE</b> again starts the draw: the glove mixes the bowl and pulls out a capsule.</li>
+          <li><b>SPACE</b> shows the next prize. <b>SPACE</b> again starts the draw: the glove mixes the bowl and pulls out a capsule. Press <b>SPACE</b> again to skip to the number.</li>
           <li>The capsule opens and the <b>ticket number</b> appears, with a countdown for the holder to come up.</li>
           <li><b>Holder is here:</b> press <b>ENTER</b>, type the winner's name, then <b>ENTER</b>. The prize is revealed and the name stays on the podium.</li>
           <li><b>Not here or unsold:</b> press <b>R</b>. The number is crossed out and a new one is drawn for the same prize.</li>
@@ -96,7 +98,7 @@
       <div class="st-card">
         <h3>Keyboard</h3>
         <table class="st-keys">
-          <tr><td><kbd>SPACE</kbd></td><td>Next prize / start the draw / continue</td></tr>
+          <tr><td><kbd>SPACE</kbd></td><td>Next prize / start the draw / skip to the number / continue</td></tr>
           <tr><td><kbd>ENTER</kbd></td><td>We have a winner (then type the name)</td></tr>
           <tr><td><kbd>R</kbd></td><td>Not in the room: draw again</td></tr>
           <tr><td><kbd>ESC</kbd></td><td>While typing the name: go back</td></tr>
@@ -104,6 +106,8 @@
           <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Volume up / down</td></tr>
           <tr><td><kbd>M</kbd></td><td>Sound off / on</td></tr>
           <tr><td><kbd>F</kbd></td><td>Full screen (or double-click)</td></tr>
+          <tr><td><kbd>D</kbd></td><td>Draw speed: normal, fast, turbo</td></tr>
+          <tr><td><kbd>T</kbd></td><td>Change the theme (Christmas, dark, light…)</td></tr>
           <tr><td><kbd>H</kbd></td><td>Show this list during the show</td></tr>
         </table>
         <h4>Good to know</h4>
@@ -111,11 +115,15 @@
           <li>Progress saves automatically in this browser. If the page closes, open it again and the winners are still there.</li>
           <li>A number is never drawn twice.</li>
           <li>After a rehearsal, open Settings and press <i>Reset</i> before the real draw.</li>
-          <li>Move the mouse to show the volume control (bottom left).</li>
+          <li>Move the mouse to show the volume, theme and speed buttons (bottom left).</li>
         </ul>
       </div>
     </div>
     <div class="st-setup" id="startSummary"></div>
+    <div class="st-options">
+      <div class="st-themes" id="startThemes" role="group" aria-label="Theme"></div>
+      <div class="st-themes" id="startSpeed" role="group" aria-label="Draw speed"></div>
+    </div>
     <div class="st-actions">
       <button id="startSettings" type="button">⚙ Settings</button>
       <button id="startBtn" type="button">▶ Start full screen</button>
@@ -126,10 +134,13 @@
     <h3>Keyboard</h3>
     <ul>
       <li><b>SPACE</b> Show the next prize / start the draw / continue</li>
+      <li><b>SPACE</b> during the draw: skip straight to the number</li>
+      <li><b>D</b> Draw speed: normal, fast, turbo</li>
       <li><b>ENTER</b> The ticket holder is here: we have a winner</li>
       <li><b>R</b> Not in the room: cross it out and draw again</li>
       <li><b>S</b> Settings (range, excluded numbers, prizes, reset)</li>
       <li><b>↑ / ↓</b> Volume up / down · <b>M</b> Sound off / on</li>
+      <li><b>T</b> Change the theme (Shift+T goes back)</li>
       <li><b>F</b> Full screen · <b>H</b> This help</li>
     </ul>
     <p class="credits">Music: “Inspired” and “Heroic Age” by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0.</p>
@@ -169,6 +180,6 @@
   <span class="vol-num"></span>
 </div>
 <button id="fsBtn" title="Full screen (F)">⛶ Full screen</button>
-<script src="app.js?v=mxc70oxh"></script>
+<script src="app.js?v=miw7xmas"></script>
 </body>
 </html>
